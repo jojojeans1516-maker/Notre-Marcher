@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f5132">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="Trouve près de chez toi. Achète auprès des tiens.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Nôtre Marché</title>
+<style>
+:root{--g:#0f5132;--gb:#0f5132;--o:#e8731a;--iv:#fbf6ea;--bl:#1d7fa3;--card:#fff;--tx:#1c2a22;--mu:#566860;--bd:#e6dcc6;--sh:0 2px 8px rgba(15,81,50,.12);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--g:#5fc08f;--iv:#121a15;--card:#1b2620;--tx:#f1ece0;--mu:#a9b8ae;--bd:#2c3b32;--sh:none;color-scheme:dark}}
+:root[data-theme="dark"]{--g:#5fc08f;--iv:#121a15;--card:#1b2620;--tx:#f1ece0;--mu:#a9b8ae;--bd:#2c3b32;--sh:none;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--iv);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+main{max-width:640px;margin:0 auto;padding:12px 16px}
+header{background:var(--gb);color:#fff;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+header a{color:#fff;text-decoration:none;font-weight:700}.logo{display:flex;gap:8px;align-items:center;font-size:19px}
+h1{font-size:22px;margin:8px 0}h2{font-size:18px;margin:20px 0 8px}p{margin:6px 0}
+.slogan{color:var(--mu);margin:0 0 12px}
+input,select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);font:inherit}
+label{display:block;font-weight:600;margin:10px 0 4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 16px;border-radius:12px;border:0;background:var(--gb);color:#fff;font:600 16px inherit;text-decoration:none;cursor:pointer}
+.btn.o{background:var(--o);color:#1c1200}.btn.l{background:var(--bl)}.btn.g{background:transparent;color:var(--tx);border:1.5px solid var(--bd)}.btn.r{background:#b3261e}.btn[disabled]{opacity:.5;cursor:not-allowed}.btn.s{min-height:40px;padding:0 12px;font-size:14px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
+.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.cat{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:8px 2px;text-align:center;font-size:11px;color:var(--tx);text-decoration:none;box-shadow:var(--sh)}.cat span{display:block;font-size:24px}
+.card{display:flex;gap:12px;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px;margin:8px 0;box-shadow:var(--sh);color:var(--tx);text-decoration:none}
+.ic{font-size:30px;width:52px;height:52px;flex:none;display:grid;place-items:center;border-radius:14px;background:color-mix(in srgb,var(--o) 18%,transparent)}
+.ci{min-width:0}.ci small{display:block;color:var(--mu)}
+.bd{background:var(--bl);color:#fff;border-radius:99px;font-size:12px;padding:2px 8px;margin-left:6px;white-space:nowrap}
+.ok{color:#1a7f3c;font-weight:700}.no{color:#b3261e;font-weight:700}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin:10px 0}
+.pr{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--bd)}.pr:last-child{border:0}
+.note{background:color-mix(in srgb,var(--o) 16%,transparent);border-radius:12px;padding:10px;font-size:14px}
+.st{padding:24px;text-align:center;color:var(--mu)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--bd);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:6}
+nav a{flex:1;text-align:center;padding:8px 0;color:var(--mu);text-decoration:none;font-size:12px;min-height:56px}nav a span{display:block;font-size:22px}nav a[aria-current]{color:var(--g);font-weight:700}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--gb);color:#fff;padding:10px 16px;border-radius:99px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}#toast.on{opacity:1}
+details{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin:8px 0}summary{font-weight:600;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><a href="#accueil" class="logo" aria-label="Nôtre Marché, accueil"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2a8 8 0 0 0-8 8c0 6 8 12 8 12s8-6 8-12a8 8 0 0 0-8-8z" fill="#e8731a"/><circle cx="16" cy="10" r="3" fill="#fff"/><path d="M4 19h24l-3 10H7z" fill="#fff"/><path d="M9 19l3-5m11 5l-3-5" stroke="#fff" stroke-width="2"/></svg>Nôtre Marché</a><a href="#vendre">Vendre</a></header>
+<main id="app" tabindex="-1"></main><div id="toast" role="status" aria-live="polite"></div>
+<nav aria-label="Navigation principale"><a href="#accueil" data-n="accueil"><span>🏠</span>Accueil</a><a href="#recherche" data-n="recherche"><span>🔍</span>Rechercher</a><a href="#favoris" data-n="favoris"><span>♥</span>Favoris</a><a href="#profil" data-n="profil"><span>👤</span>Profil</a></nav>
+<script>
+const $=s=>document.querySelector(s),e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),fc=n=>Number(n).toLocaleString('fr-FR')+' FCFA';
+const CATS=[['Produits vivriers','🥬'],['Poisson et viande','🐟'],['Restaurants et maquis','🍲'],['Mode et couture','🧵'],['Beauté et coiffure','💇'],['Réparation','🔧'],['Transport et livraison','🛵'],['Maison','🏠'],['Agriculture','🌱'],['Services','🧰']];
+const LOC=['Abidjan','Cocody','Yopougon','Abobo','Marcory','Treichville','Adjamé','Koumassi','Bingerville','Bouaké','Korhogo','San-Pédro'];
+const ico=c=>(CATS.find(x=>x[0]==c)||[0,'🛒'])[1];
+function seed(){const D=[
+['Chez Awa — Légumes frais','Produits vivriers','Abidjan','Abobo','06:00-19:00',4.6,128,1,'valide','Légumes frais du matin, livrés du marché de gros.',[['Tomates (le tas)',500],['Aubergines (le tas)',300],['Piment frais',200],['Gombo (le tas)',400]]],
+['La Marmite de Joëlle','Restaurants et maquis','Abidjan','Yopougon','11:00-22:00',4.8,214,1,'valide','Cuisine ivoirienne maison, sur place ou à emporter.',[['Attiéké poisson',2500],['Garba',1000],['Kédjenou de poulet',4500]]],
+['Atelier Kader','Mode et couture','Abidjan','Cocody','08:00-18:00',4.5,63,1,'valide','Couture sur mesure et retouches.',[['Chemise en pagne',8000],['Robe sur mesure',15000],['Retouche pantalon',1500]]],
+['Mobile Express Koumassi','Réparation','Abidjan','Koumassi','08:00-20:00',4.2,77,1,'valide','Réparation rapide de téléphones.',[['Changement d’écran',12000],['Batterie téléphone',6000],['Déblocage logiciel',3000]]],
+['Beauté Naya','Beauté et coiffure','Abidjan','Marcory','09:00-19:00',4.7,98,1,'valide','Coiffure, tresses et soins.',[['Tresses africaines',5000],['Soin du visage',7000],['Pose de vernis',2000]]],
+['Poissonnerie Lagune','Poisson et viande','Abidjan','Treichville','05:00-14:00',4.4,85,1,'valide','Poisson frais de la lagune et de la mer.',[['Carpe fraîche (kg)',2500],['Capitaine (kg)',5000],['Crevettes (kg)',6000]]],
+['Boucherie Adjamé Centre','Poisson et viande','Abidjan','Adjamé','06:00-17:00',4.1,41,0,'valide','Viande fraîche tous les jours.',[['Bœuf (kg)',3500],['Poulet fermier',4500],['Mouton (kg)',4000]]],
+['Livraison Rapide Bingerville','Transport et livraison','Bingerville','Centre','07:00-21:00',4.3,52,1,'valide','Courses et colis en moto.',[['Course moto en ville',1000],['Livraison de colis',2000]]],
+['Maison Déco Bouaké','Maison','Bouaké','Air France','08:00-18:00',4,19,0,'attente','Articles pour la maison.',[['Natte',3000],['Seau plastique',1500],['Marmite en aluminium',6000]]],
+['Ferme Korhogo Bio','Agriculture','Korhogo','Centre','07:00-17:00',4.6,33,1,'valide','Produits des champs du Nord.',[['Igname (le tas)',3000],['Mangues (le panier)',2500],['Anacarde (kg)',800]]],
+['Maquis Le Port','Restaurants et maquis','San-Pédro','Bardot','11:00-23:00',4.5,71,0,'valide','Poisson et poulet braisés.',[['Poisson braisé',3500],['Poulet braisé',4000],['Alloco',1000]]],
+['Dépannage Plus','Services','Abidjan','Yopougon','07:00-19:00',4.2,27,0,'attente','Plomberie, électricité, peinture.',[['Dépannage plomberie',5000],['Dépannage électricité',5000],['Peinture (la pièce)',20000]]]];
+return D.map((d,i)=>({id:i+1,n:d[0],c:d[1],t:d[2],k:d[3],h:d[4],r:d[5],rv:d[6],ver:!!d[7],s:d[8],d:d[9],tel:'+225 07 00 00 00 '+String(i+10),u:'2026-11-'+String(10+i).padStart(2,'0'),p:d[10].map((x,j)=>({id:i*10+j,n:x[0],d:'',pr:x[1],a:true}))}))}
+let S;try{S=JSON.parse(localStorage.getItem('nm1'))}catch(x){}
+if(!S)S={v:seed(),f:[],p:{city:'Abidjan',q:'',dark:null},log:['Démarrage de la démonstration'],rep:3,mine:null,nid:200};
+const save=()=>{try{localStorage.setItem('nm1',JSON.stringify(S))}catch(x){}};
+const log=m=>{S.log.unshift(new Date().toLocaleString('fr-FR')+' — '+m);S.log=S.log.slice(0,30)};
+function theme(){const d=S.p.dark,r=document.documentElement;d===null?r.removeAttribute('data-theme'):r.dataset.theme=d?'dark':'light'}theme();
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)}
+const open=v=>{const[a,b]=v.h.split('-'),n=new Date(),m=n.getUTCHours()*60+n.getUTCMinutes(),f=x=>+x.slice(0,2)*60+ +x.slice(3);return m>=f(a)&&m<f(b)};
+const dist=v=>{const same=v.t==S.p.city||v.k==S.p.city;return same?((v.id*37)%45+5)/10:120+(v.id*53)%300};
+const dtxt=v=>{const d=dist(v);return d<100?d.toFixed(1).replace('.',',')+' km':Math.round(d)+' km'};
+const minp=v=>v.p.length?Math.min(...v.p.map(p=>p.pr)):0;
+const pub=()=>S.v.filter(v=>v.s=='valide');
+const card=v=>{const o=open(v);return `<a class="card" href="#vendeur-${v.id}"><div class="ic" aria-hidden="true">${ico(v.c)}</div><div class="ci"><b>${e(v.n)}</b>${v.ver?'<span class="bd">✔ Vérifié</span>':''}<small>${e(v.c)} · ${e(v.k)}, ${e(v.t)}</small><small>★ ${v.r} (${v.rv} avis) · ${dtxt(v)} · <span class="${o?'ok':'no'}">${o?'Ouvert':'Fermé'}</span></small><small>${v.p.length?'dès '+fc(minp(v)):'Aucun produit'}</small></div></a>`};
+const opts=(l,s)=>l.map(x=>`<option${x==s?' selected':''}>${e(x)}</option>`).join('');
+let F={q:'',c:'',l:'',min:'',max:'',o:false,s:'dist'},EP=null;
+const V={
+accueil(){const p=pub(),near=[...p].sort((a,b)=>dist(a)-dist(b)).slice(0,3),pop=[...p].sort((a,b)=>b.rv-a.rv).slice(0,3),nw=[...p].sort((a,b)=>b.id-a.id).slice(0,3);
+return `<h1>Trouve près de chez toi.<br>Achète auprès des tiens.</h1><form data-f="home"><label for="q">Que cherches-tu ?</label><input id="q" type="search" placeholder="Que cherches-tu ?"><label for="l">Ville ou quartier</label><select id="l">${opts(LOC,S.p.city)}</select><p><button class="btn o" style="width:100%">Rechercher</button></p></form>
+<h2>Catégories</h2><div class="cats">${CATS.map(c=>`<a class="cat" href="#recherche" data-cat="${e(c[0])}"><span aria-hidden="true">${c[1]}</span>${e(c[0])}</a>`).join('')}</div>
+<h2>Près de toi</h2>${near.map(card).join('')}<h2>Populaires cette semaine</h2>${pop.map(card).join('')}<h2>Nouveaux vendeurs</h2>${nw.map(card).join('')}`},
+recherche(){return `<h1>Rechercher</h1><div class="box"><label for="sq">Produit, service ou vendeur</label><input id="sq" type="search" value="${e(F.q)}" data-s="q"><div class="row"><div><label for="sc">Catégorie</label><select id="sc" data-s="c"><option value="">Toutes</option>${opts(CATS.map(c=>c[0]),F.c)}</select></div><div><label for="sl">Ville ou quartier</label><select id="sl" data-s="l"><option value="">Partout</option>${opts(LOC,F.l)}</select></div></div><div class="row"><div><label for="smin">Prix min (FCFA)</label><input id="smin" type="number" min="0" inputmode="numeric" value="${F.min}" data-s="min"></div><div><label for="smax">Prix max (FCFA)</label><input id="smax" type="number" min="0" inputmode="numeric" value="${F.max}" data-s="max"></div></div><div class="row"><div><label for="ss">Trier par</label><select id="ss" data-s="s"><option value="dist">Distance</option><option value="pop"${F.s=='pop'?' selected':''}>Popularité</option><option value="prix"${F.s=='prix'?' selected':''}>Prix</option></select></div><label style="display:flex;align-items:center;gap:8px;margin-top:30px"><input type="checkbox" style="width:24px;min-height:24px" data-s="o"${F.o?' checked':''}>Ouvert maintenant</label></div></div><div id="res" aria-live="polite"></div>`},
+vendeur(id){const v=S.v.find(x=>x.id==id);if(!v)return `<div class="st">Vendeur introuvable.<p><a class="btn" href="#recherche">Retour à la recherche</a></p></div>`;const o=open(v),f=S.f.includes(v.id),wa=v.tel.replace(/\D/g,'');
+return `<h1>${e(v.n)}${v.ver?'<span class="bd">✔ Vérifié</span>':''}</h1><p>${ico(v.c)} ${e(v.c)} · ${e(v.k)}, ${e(v.t)}</p><p>★ ${v.r} (${v.rv} avis, fictifs) · <span class="${o?'ok':'no'}">${o?'Ouvert':'Fermé'}</span> · ${e(v.h.replace('-',' – '))}</p><p>${e(v.d)}</p>
+<div class="row"><a class="btn o" href="https://wa.me/${wa}?text=${encodeURIComponent('Bonjour, je vous contacte depuis Nôtre Marché.')}" target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="tel:${e(v.tel.replace(/\s/g,''))}">Appeler</a></div><p><button class="btn g" data-fav="${v.id}" aria-pressed="${f}" style="width:100%">${f?'♥ Retirer des favoris':'♡ Ajouter aux favoris'}</button></p>
+<h2>Produits et services</h2><div class="box">${v.p.length?v.p.map(p=>`<div class="pr"><div><b>${e(p.n)}</b><small style="display:block;color:var(--mu)">${e(p.d)}${p.a?'':' · Indisponible'}</small></div><b>${fc(p.pr)}</b></div>`).join(''):'<div class="st">Aucun produit pour le moment.</div>'}</div>
+<p class="note">Prix et disponibilité à confirmer auprès du vendeur avant de vous déplacer. Dernière mise à jour : ${e(v.u)}. Numéro fictif de démonstration.</p><p><button class="btn g s" data-rep="${v.id}">Signaler cette fiche</button></p>`},
+favoris(){const l=S.f.map(i=>S.v.find(v=>v.id==i)).filter(Boolean);return `<h1>Mes favoris</h1>${l.length?l.map(card).join(''):'<div class="st">Aucun favori pour l’instant.<p><a class="btn" href="#recherche">Trouver des vendeurs</a></p></div>'}`},
+profil(){return `<h1>Mon profil</h1><form class="box" data-f="prof"><label for="pc">Ville préférée</label><select id="pc">${opts(LOC,S.p.city)}</select><label for="pq">Quartier préféré</label><input id="pq" value="${e(S.p.q)}" placeholder="Ex. : Angré"><label for="pt">Thème</label><select id="pt"><option value="auto">Automatique</option><option value="light"${S.p.dark===false?' selected':''}>Clair</option><option value="dark"${S.p.dark===true?' selected':''}>Sombre</option></select><p><button class="btn" style="width:100%">Enregistrer</button></p></form><div class="row"><a class="btn g" href="#aide">Aide et FAQ</a><a class="btn g" href="#vendre">Espace vendeur</a><a class="btn g" href="#admin">Administration</a></div>`},
+aide(){return `<h1>Aide et FAQ</h1><details><summary>Comment contacter un vendeur ?</summary><p>Ouvre sa fiche, puis touche WhatsApp ou Appeler.</p></details><details><summary>Les prix sont-ils sûrs ?</summary><p>Non. Confirme toujours le prix et la disponibilité auprès du vendeur.</p></details><details><summary>Que veut dire « Vérifié » ?</summary><p>Un administrateur a validé la fiche.</p></details><details><summary>Puis-je payer par Mobile Money ?</summary><p>Pas encore. Cette fonction viendra plus tard.</p></details><details><summary>Comment vendre sur Nôtre Marché ?</summary><p>Va dans « Vendre », remplis ta fiche puis soumets-la à validation.</p></details><p class="note">Version de démonstration : toutes les données et les numéros sont fictifs.</p>`},
+vendre(){const m=S.mine&&S.v.find(v=>v.id==S.mine)||{n:'',tel:'',c:CATS[0][0],t:'Abidjan',k:'',d:'',h:'08:00-18:00',p:[],s:'brouillon'};const ep=EP&&m.p.find(p=>p.id==EP)||{};
+return `<h1>Espace vendeur</h1><p class="note">Compte de démonstration (sans connexion réelle).</p><form class="box" data-f="fiche"><label for="fn">Nom de la boutique</label><input id="fn" required value="${e(m.n)}"><label for="ft">Téléphone et WhatsApp</label><input id="ft" type="tel" required value="${e(m.tel)}" placeholder="+225 …"><div class="row"><div><label for="fv">Ville</label><select id="fv">${opts(LOC.slice(0,1).concat(LOC.slice(9)),m.t)}</select></div><div><label for="fk">Quartier</label><input id="fk" required value="${e(m.k)}"></div></div><label for="fc">Catégorie</label><select id="fc">${opts(CATS.map(c=>c[0]),m.c)}</select><label for="fd">Description</label><textarea id="fd" rows="3">${e(m.d)}</textarea><label for="fh">Horaires (ex. 08:00-18:00)</label><input id="fh" required pattern="\\d\\d:\\d\\d-\\d\\d:\\d\\d" value="${e(m.h)}"><p><button class="btn" style="width:100%">Enregistrer la fiche</button></p></form>
+${S.mine?`<h2>Produits et services</h2><div class="box">${m.p.map(p=>`<div class="pr"><div><b>${e(p.n)}</b> · ${fc(p.pr)}${p.a?'':' (indisponible)'}</div><div class="row"><button class="btn g s" data-ep="${p.id}">Modifier</button><button class="btn r s" data-dp="${p.id}">Supprimer</button></div></div>`).join('')||'<div class="st">Aucun produit.</div>'}<form data-f="prod"><label for="pn">Nom</label><input id="pn" required value="${e(ep.n)}"><label for="pd">Description</label><input id="pd" value="${e(ep.d)}"><label for="pp">Prix (FCFA)</label><input id="pp" type="number" min="0" required inputmode="numeric" value="${ep.pr??''}"><label style="display:flex;gap:8px;align-items:center"><input id="pa" type="checkbox" style="width:24px;min-height:24px"${ep.a===false?'':' checked'}>Disponible</label><p><button class="btn o" style="width:100%">${EP?'Modifier':'Ajouter'} le produit</button></p></form></div><h2>Aperçu</h2>${card(m)}<p>Statut : <b>${e(m.s)}</b></p><button class="btn o" data-submit style="width:100%"${m.s=='attente'||m.s=='valide'?' disabled':''}>Soumettre à validation</button>`:''}`},
+admin(){const t=S.v.reduce((a,v)=>a+v.p.length,0);return `<h1>Administration</h1><div class="row"><div class="box"><b>${S.v.length}</b><br>vendeurs</div><div class="box"><b>${t}</b><br>produits</div><div class="box"><b>${S.rep}</b><br>signalements</div></div><h2>Vendeurs (en attente d’abord)</h2>${[...S.v].sort((a,b)=>(b.s=='attente')-(a.s=='attente')).map(v=>`<div class="box"><b>${e(v.n)}</b>${v.ver?'<span class="bd">✔ Vérifié</span>':''}<small style="display:block;color:var(--mu)">${e(v.k)}, ${e(v.t)} · statut : ${e(v.s)}</small><div class="row" style="margin-top:8px"><button class="btn s" data-ad="valide:${v.id}">Valider</button><button class="btn r s" data-ad="refuse:${v.id}">Refuser</button><button class="btn g s" data-ad="suspendu:${v.id}">Suspendre</button><button class="btn l s" data-ad="ver:${v.id}">${v.ver?'Retirer vérifié':'Marquer vérifié'}</button></div></div>`).join('')}<h2>Journal d’activité</h2><div class="box">${S.log.map(l=>`<p style="font-size:14px">${e(l)}</p>`).join('')}</div>`}};
+function results(){const r=$('#res');if(!r)return;r.innerHTML='<div class="st">Chargement…</div>';clearTimeout(results.t);results.t=setTimeout(()=>{try{if(!Array.isArray(S.v))throw 0;const q=F.q.trim().toLowerCase(),mn=F.min===''?0:+F.min,mx=F.max===''?1e12:+F.max;
+let l=pub().filter(v=>(!q||(v.n+v.c+v.p.map(p=>p.n).join(' ')).toLowerCase().includes(q))&&(!F.c||v.c==F.c)&&(!F.l||v.t==F.l||v.k==F.l)&&(!F.o||open(v))&&v.p.some(p=>p.pr>=mn&&p.pr<=mx));
+l.sort((a,b)=>F.s=='pop'?b.rv-a.rv:F.s=='prix'?minp(a)-minp(b):dist(a)-dist(b));
+r.innerHTML=l.length?`<p>${l.length} résultat${l.length>1?'s':''}</p>`+l.map(card).join(''):'<div class="st">Aucun résultat. Essaie d’autres mots ou retire un filtre.</div>'}catch(x){r.innerHTML='<div class="st">Une erreur est survenue.<p><button class="btn" data-retry>Réessayer</button></p></div>'}},350)}
+function render(){const h=location.hash.slice(1)||'accueil',[r,id]=h.split('-'),f=V[r]||V.accueil;$('#app').innerHTML=f(id);document.querySelectorAll('nav a').forEach(a=>a.dataset.n==r?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(r=='recherche')results();window.scrollTo(0,0)}
+addEventListener('hashchange',()=>{EP=null;render()});
+const g=i=>document.getElementById(i);
+document.addEventListener('input',x=>{const k=x.target.dataset.s;if(!k)return;F[k]=x.target.type=='checkbox'?x.target.checked:x.target.value;results()});
+document.addEventListener('click',x=>{const t=x.target.closest('a,button');if(!t)return;const d=t.dataset;
+if(d.cat!==undefined){F={q:'',c:d.cat,l:'',min:'',max:'',o:false,s:'dist'}}
+if(d.fav){const i=+d.fav;S.f=S.f.includes(i)?S.f.filter(a=>a!=i):[...S.f,i];save();toast(S.f.includes(i)?'Ajouté aux favoris':'Retiré des favoris');render()}
+if(d.rep){S.rep++;log('Signalement reçu pour la fiche '+d.rep);save();toast('Merci, signalement envoyé')}
+if(d.retry!==undefined)results();
+if(d.ep){EP=+d.ep;render()}
+if(d.dp){const m=S.v.find(v=>v.id==S.mine);m.p=m.p.filter(p=>p.id!=d.dp);save();toast('Produit supprimé');render()}
+if(d.submit!==undefined){const m=S.v.find(v=>v.id==S.mine);m.s='attente';log('Fiche « '+m.n+' » soumise à validation');save();toast('Fiche soumise à validation');render()}
+if(d.ad){const[a,i]=d.ad.split(':'),v=S.v.find(z=>z.id==i);if(a=='ver'){v.ver=!v.ver;log((v.ver?'Vérifié : ':'Vérification retirée : ')+v.n)}else{v.s=a;log({valide:'Validé',refuse:'Refusé',suspendu:'Suspendu'}[a]+' : '+v.n)}save();toast('Action enregistrée');render()}});
+document.addEventListener('submit',x=>{x.preventDefault();const f=x.target.dataset.f;
+if(f=='home'){F={q:g('q').value,c:'',l:g('l').value,min:'',max:'',o:false,s:'dist'};S.p.city=g('l').value;save();location.hash='recherche'}
+if(f=='prof'){S.p.city=g('pc').value;S.p.q=g('pq').value;const t=g('pt').value;S.p.dark=t=='auto'?null:t=='dark';theme();save();toast('Profil enregistré')}
+if(f=='fiche'){let m=S.mine&&S.v.find(v=>v.id==S.mine);if(!m){m={id:S.nid++,ver:false,r:0,rv:0,s:'brouillon',p:[]};S.v.push(m);S.mine=m.id}
+Object.assign(m,{n:g('fn').value,tel:g('ft').value,t:g('fv').value,k:g('fk').value,c:g('fc').value,d:g('fd').value,h:g('fh').value,u:new Date().toISOString().slice(0,10)});log('Fiche enregistrée : '+m.n);save();toast('Fiche enregistrée');render()}
+if(f=='prod'){const m=S.v.find(v=>v.id==S.mine),o={n:g('pn').value,d:g('pd').value,pr:+g('pp').value,a:g('pa').checked};if(EP)Object.assign(m.p.find(p=>p.id==EP),o);else m.p.push({id:Date.now(),...o});EP=null;save();toast('Produit enregistré');render()}});
+render();
+if("serviceWorker" in navigator)addEventListener("load",()=>{try{navigator.serviceWorker.register("sw.js")}catch(x){}});
+</script></body></html>
